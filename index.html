@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para vos, mi Shari 💗</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#7b3fb0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Para Shari">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--a:#f4ecff;--b:#d8c0fb;--carta:#fff;--borde:#bf9bea;--titulo:#5b2a8c;--texto:#3f2a55;--boton:#7b3fb0}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--a:#21132f;--b:#3b2157;--carta:#32204a;--borde:#7a55a6;--titulo:#dcc2ff;--texto:#f3ebff;--boton:#8a4cc2}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Quicksand,system-ui,sans-serif;font-weight:500;color:var(--texto);background:linear-gradient(170deg,var(--a),var(--b));min-height:100vh;min-height:100dvh;overflow-x:hidden}
+main{position:relative;z-index:2;max-width:440px;margin:0 auto;padding:calc(36px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom));text-align:center}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;color:var(--titulo);line-height:1.15;text-wrap:balance}
+h1{font-size:3rem}
+h2{font-size:2rem}
+p{line-height:1.65}
+section{display:none}
+section.activa{display:block;animation:entrar .5s ease both}
+@keyframes entrar{from{opacity:0;transform:translateY(16px)}}
+#inicio{padding-top:10vh}
+#inicio p{margin:20px 0 34px}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--titulo);outline-offset:3px}
+.principal{background:var(--boton);color:#fff;border:0;border-radius:99px;padding:16px 36px;font-weight:700;font-size:1.05rem;box-shadow:0 10px 24px rgba(91,42,140,.3)}
+.lista{display:grid;gap:12px;margin-top:24px}
+.opcion{background:var(--carta);color:var(--texto);border:1.5px solid var(--borde);border-radius:20px;padding:16px 18px;line-height:1.45;text-align:left;transition:transform .15s}
+.opcion:active{transform:scale(.97)}
+.volver{background:none;border:0;color:var(--texto);padding:8px;margin-bottom:12px}
+#final{padding-top:6vh}
+.cartel{background:var(--carta);border:2px solid var(--borde);border-radius:30px;padding:36px 24px;margin-bottom:28px;box-shadow:0 20px 45px rgba(91,42,140,.2)}
+.cartel h2{font-size:2.3rem;margin-bottom:18px}
+.cartel p{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.4rem;line-height:1.5}
+.corazon{position:fixed;pointer-events:none;z-index:1;top:0;left:0}
+.flota{animation:flotar linear infinite}
+@keyframes flotar{from{transform:translateY(105vh)}to{transform:translateY(-10vh) rotate(25deg)}}
+.lluvia{z-index:3;animation:caer linear forwards}
+@keyframes caer{from{transform:translateY(-10vh)}to{transform:translateY(110vh) rotate(200deg);opacity:.3}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.corazon{display:none}}
+.rosa{font-size:2.2rem;margin-bottom:14px}
+.libre{margin-top:30px;background:var(--carta);border:2px dashed var(--borde);border-radius:26px;padding:24px 18px}
+textarea{width:100%;margin:16px 0;padding:14px;border-radius:16px;border:1.5px solid var(--borde);background:var(--a);color:var(--texto);font:inherit;font-size:16px;resize:vertical}
+textarea:focus{outline:3px solid var(--titulo)}
+#inicio #dias{margin:22px 0 4px;font-size:.95rem}
+#secreto{background:none;border:0;font-size:1.3rem;padding:12px}
+.cartel::before,.libre::before{content:"🌻";display:block;font-size:2.4rem;margin-bottom:8px}
+.cartel{border-top:8px solid #f5c531}
+#inicio #dias{font-weight:700}
+#inicio #morado{margin:4px 0;padding:16px;border-radius:18px;background:#7b3fb0;color:#fff;animation:entrar .5s both}
+#aviso{margin-top:12px;font-size:.9rem}
+#aviso a{color:var(--titulo);font-weight:700;display:inline-block;padding:10px}
+.mascota{width:170px;max-width:60%;margin:0 auto 12px;display:block}
+#inicio{padding-top:2vh}
+#menu>.ver{margin-top:18px}
+.vales{display:grid;gap:12px;margin-bottom:28px}
+.vales a{text-decoration:none;display:block}
+.vales h2{margin-top:12px;font-size:1.6rem}
+.vale{background:var(--carta);color:var(--texto);border:2px dashed var(--borde);border-radius:16px;padding:15px}
+</style>
+</head>
+<body>
+<main>
+  <section id="inicio" class="activa">
+    <svg class="mascota" viewBox="0 0 200 210" role="img" aria-label="Conejita lila con un girasol">
+<g fill="#c9a6f2"><ellipse cx="72" cy="45" rx="15" ry="42" transform="rotate(-10 72 45)"/><ellipse cx="120" cy="45" rx="15" ry="42" transform="rotate(10 120 45)"/><ellipse cx="96" cy="160" rx="46" ry="42"/><circle cx="96" cy="105" r="48"/><ellipse cx="74" cy="199" rx="20" ry="9"/><ellipse cx="118" cy="199" rx="20" ry="9"/></g>
+<g fill="#f6b8d8"><ellipse cx="72" cy="45" rx="6" ry="28" transform="rotate(-10 72 45)"/><ellipse cx="120" cy="45" rx="6" ry="28" transform="rotate(10 120 45)"/><circle cx="66" cy="118" r="8"/><circle cx="126" cy="118" r="8"/></g>
+<g fill="#3f2a55"><circle cx="78" cy="103" r="5"/><circle cx="114" cy="103" r="5"/></g>
+<path d="M88 118q4 6 8 0q4 6 8 0" fill="none" stroke="#3f2a55" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M150 145q-4 30-20 36" fill="none" stroke="#5a9a4a" stroke-width="5"/><ellipse cx="150" cy="118" rx="7" ry="18" fill="#f8c630" transform="rotate(0 150 138)"/><ellipse cx="150" cy="118" rx="7" ry="18" fill="#f8c630" transform="rotate(36 150 138)"/><ellipse cx="150" cy="118" rx="7" ry="18" fill="#f8c630" transform="rotate(72 150 138)"/><ellipse cx="150" cy="118" rx="7" ry="18" fill="#f8c630" transform="rotate(108 150 138)"/><ellipse cx="150" cy="118" rx="7" ry="18" fill="#f8c630" transform="rotate(144 150 138)"/><ellipse cx="150" cy="118" rx="7" ry="18" fill="#f8c630" transform="rotate(180 150 138)"/><ellipse cx="150" cy="118" rx="7" ry="18" fill="#f8c630" transform="rotate(216 150 138)"/><ellipse cx="150" cy="118" rx="7" ry="18" fill="#f8c630" transform="rotate(252 150 138)"/><ellipse cx="150" cy="118" rx="7" ry="18" fill="#f8c630" transform="rotate(288 150 138)"/><ellipse cx="150" cy="118" rx="7" ry="18" fill="#f8c630" transform="rotate(324 150 138)"/><circle cx="150" cy="138" r="14" fill="#7a4a21"/>
+<ellipse cx="128" cy="174" rx="14" ry="10" fill="#c9a6f2" stroke="#a983d8" stroke-width="2"/>
+</svg>
+    <h1 id="saludo">Para vos, mi Shari 💗</h1>
+    <p>Cada vez que tu cabecita empiece a sobrepensar o tengas alguna duda, entrá acá y elegí qué está pasando</p>
+    <button class="principal" id="empezar">Empezar</button>
+    <p id="dias"></p>
+    <button id="secreto" aria-label="Mensaje escondido">💜</button>
+    <p id="morado" hidden>Todo esto es morado porque es tu color favorito, m esposita. Y los girasoles porque sé q te re encantan :3 🌻💜</p>
+  </section>
+
+  <section id="menu">
+    <h2>A ver m amorcito, qué pasó? :3</h2>
+    <button class="principal ver">Mis cupones 🎟️</button>
+    <div class="lista" id="preguntas"></div>
+    <div class="libre">
+      <h2>Tenés otra duda o querés hablar de algo?</h2>
+      <textarea id="duda" rows="4" aria-label="Tu pregunta" placeholder="Escribime acá, sin miedo m amor 💗"></textarea>
+      <button class="principal" id="preguntar">Preguntar</button>
+      <p id="aviso" role="status">Se abre WhatsApp y me lo mandás vos 💗</p>
+    </div>
+  </section>
+
+  <section id="detalle">
+    <button class="volver" id="volver">‹ Volver</button>
+    <h2 id="titulo"></h2>
+    <p>Cuál te parece que es? Elegí, Mon amour 💗</p>
+    <div class="lista" id="motivos"></div>
+  </section>
+
+  <section id="cupones">
+    <button class="volver irmenu">‹ Volver</button>
+    <h2>Tus cupones, m amor</h2>
+    <div class="vales">
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20cobro%20mi%20vale%20de%20manualidades%20juntos%20%E2%9C%82%EF%B8%8F%F0%9F%92%9C">✂️ Vale x hacer manualidades juntos</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20quiero%20mi%20charla%20privada%2C%20necesito%20decirte%20algo%20%F0%9F%94%92%F0%9F%92%9C">🔒 Vale x charla privada, de frente y sin miedo</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20necesito%20consuelo%2C%20abrazame%20primero%20%F0%9F%AB%82%F0%9F%92%9C">🫂 Vale x consuelo primero, preguntas después</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20quiero%20q%20hablemos%20de%20lo%20q%20sentimos%20de%20verdad%20%F0%9F%92%AC%F0%9F%92%9C">💬 Vale x cambiar el "no pasa nada" x decirte lo q siento</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20necesito%20una%20pausa%2C%20me%20quedo%20con%20vos%20y%20despu%C3%A9s%20hablamos%20%E2%8F%B8%EF%B8%8F%F0%9F%92%9C">⏸️ Vale x pausa si discutimos, y después volvemos a hablar</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20cobro%20mi%20vale%20de%20hablarnos%20bonito%20%F0%9F%A4%8D%F0%9F%92%9C">🤍 Vale x hablarnos bonito, sin palabras q lastimen</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20hoy%20necesito%20q%20me%20recuerdes%20lo%20q%20valgo%20%F0%9F%8C%B7%F0%9F%92%9C">🌷 Vale x recordarte lo mucho q valés</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Sonso%2C%20vengo%20a%20cobrar%20mis%20pegaditos%20%F0%9F%A4%97%F0%9F%92%9C">🤗 Vale x pegaditos hasta q digas "ya, sonso" jsjs</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20necesito%20tu%20remera%20de%20emergencia%20jsjs%20%F0%9F%91%95%F0%9F%92%9C">👕 Vale x mi remera de emergencia, como caballero ehhh</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amorcito%2C%20estornud%C3%A9%2C%20me%20deb%C3%A9s%20un%20besito%20%F0%9F%A4%A7%F0%9F%92%8B">🤧 Vale x un besito x cada estornudo tierno</a>
+      <h2>Para hacer juntos 🎨</h2>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20pintar%20algo%20juntos%20%F0%9F%8E%A8%F0%9F%92%9C">🎨 Vale x pintar algo juntos</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20hacer%20pulseritas%20a%20juego%20%F0%9F%93%BF%F0%9F%92%9C">📿 Vale x hacer pulseritas a juego</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20cocinar%20algo%20rico%20%F0%9F%8D%AA%F0%9F%92%9C">🍪 Vale x cocinar algo rico</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20una%20peli%20elegida%20x%20vos%20%F0%9F%8E%AC%F0%9F%92%9C">🎬 Vale x una peli elegida x vos</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20jugar%20juntos%20y%20capaz%20te%20dejo%20ganar%20%F0%9F%8E%AE%F0%9F%92%9C">🎮 Vale x jugar juntos y capaz te dejo ganar</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20fotos%20tontas%20de%20los%20dos%20%F0%9F%93%B8%F0%9F%92%9C">📸 Vale x fotos tontas de los dos</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20salir%20a%20caminar%20pegaditos%20%F0%9F%9A%B6%F0%9F%92%9C">🚶 Vale x salir a caminar pegaditos</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20escribirnos%20una%20cartita%20%F0%9F%92%8C%F0%9F%92%9C">💌 Vale x escribirnos una cartita</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20armar%20un%20%C3%A1lbum%20de%20recuerdos%20%F0%9F%93%92%F0%9F%92%9C">📒 Vale x armar un álbum de recuerdos</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20planear%20nuestros%20viajes%20%F0%9F%8C%8C%F0%9F%92%9C">🌌 Vale x planear nuestros viajes</a>
+      <h2>Para cuando algo duele 🫂</h2>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20escucharte%20sin%20interrumpirte%20%F0%9F%91%82%F0%9F%92%9C">👂 Vale x escucharte sin interrumpirte</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20escribirlo%20si%20te%20cuesta%20decirlo%20%E2%9C%8D%EF%B8%8F%F0%9F%92%9C">✍️ Vale x escribirlo si te cuesta decirlo</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20preguntarte%20c%C3%B3mo%20est%C3%A1s%20antes%20de%20opinar%20%E2%9D%93%F0%9F%92%9C">❓ Vale x preguntarte cómo estás antes de opinar</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20pedir%20perd%C3%B3n%20y%20cambiar%20algo%20concreto%20%F0%9F%99%87%F0%9F%92%9C">🙇 Vale x pedir perdón y cambiar algo concreto</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20no%20sacar%20peleas%20viejas%20%F0%9F%95%8A%EF%B8%8F%F0%9F%92%9C">🕊️ Vale x no sacar peleas viejas</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20darte%20tu%20tiempo%20para%20pensar%2C%20sin%20apurarte%20%E2%8F%B3%F0%9F%92%9C">⏳ Vale x darte tu tiempo para pensar, sin apurarte</a>
+      <h2>Para mimarte 💜</h2>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20llevarte%20tu%20antojo%20%F0%9F%8D%AB%F0%9F%92%9C">🍫 Vale x llevarte tu antojo</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20dedicarte%20una%20canci%C3%B3n%20%F0%9F%8E%B5%F0%9F%92%9C">🎵 Vale x dedicarte una canción</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20un%20buenos%20d%C3%ADas%20bien%20largo%20%E2%98%80%EF%B8%8F%F0%9F%92%9C">☀️ Vale x un buenos días bien largo</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20desearte%20lindas%20noches%20%F0%9F%8C%99%F0%9F%92%9C">🌙 Vale x desearte lindas noches</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20decirte%203%20cosas%20q%20amo%20de%20vos%20%F0%9F%A5%B9%F0%9F%92%9C">🥹 Vale x decirte 3 cosas q amo de vos</a>
+      <a class="vale" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20vengo%20a%20cobrar%20mi%20vale%3A%20un%20audio%20largo%20de%20tu%20loro%20%F0%9F%A6%9C%F0%9F%92%9C">🦜 Vale x un audio largo de tu loro</a>
+    </div>
+  </section>
+
+  <section id="final">
+    <div class="cartel" aria-live="polite">
+      <h2 id="amo"></h2>
+      <p id="frase"></p>
+    </div>
+    <div class="vales">
+      <a class="principal" target="_blank" rel="noopener" href="https://wa.me/5491130282883?text=Amor%2C%20estuve%20sobrepensando%20y%20vengo%20a%20cobrar%20mi%20vale%20de%20abrazos%20%F0%9F%92%9C">Canjear un mimo cuando nos veamos 🎟️</a>
+      <button class="opcion ver">Ver todos mis cupones 🎟️</button>
+    </div>
+    <button class="principal" id="otra">Elegir otra duda, mi amor</button>
+  </section>
+</main>
+
+<script>
+// Cada bloque: pregunta, 4 opciones y frase final
+const DUDAS = [
+ [
+  "Amorcito, xq seguís conmigo si a veces sobrepienso todo? ;3",
+  [
+   "Xq ya te acostumbraste jsjs",
+   "Xq te gusta complicarte :3",
+   "Xq me querés así y todo?",
+   "Xq querés estar conmigo ;3"
+  ],
+  ""
+ ],
+ [
+  "No te aburrís cuando hablo y hablo? :3",
+  [
+   "Xq te toca responderme nomás",
+   "Xq te gusta escuchar mi voz?",
+   "Xq mis charlas son tu parte favorita",
+   "Xq ya es costumbre jsjs"
+  ],
+  ""
+ ],
+ [
+  "Xq me tenés tanta paciencia cuando me pongo negativa o cerrada? ;3",
+  [
+   "Xq no te queda otra",
+   "Xq no es paciencia, te intereso",
+   "Para q no me enoje jsjs",
+   "Xq somos un equipo :3"
+  ],
+  ""
+ ],
+ [
+  "De verdad creés q soy única y perfecta para vos? ;3",
+  [
+   "Xq no hay otra igual?",
+   "Xq estornudo tierno? :3",
+   "Xq nadie es como yo?",
+   "Xq con vos me siento bien ;3"
+  ],
+  ""
+ ],
+ [
+  "Xq te fijaste en mí habiendo tantas otras? ;3",
+  [
+   "Xq estabas distraído jsjs",
+   "Xq tengo algo distinto?",
+   "Xq tenés buen gusto :3",
+   "Xq te parezco linda? ;3"
+  ],
+  ""
+ ],
+ [
+  "Y cuando estamos ocupados, yo en el gym o la escuela y vos en el local? :3",
+  [
+   "Te olvidás de mí jsjs",
+   "Mirás el celu a escondidas?",
+   "Juntás cosas para contarme :3",
+   "Me extrañás calladito? ;3"
+  ],
+  ""
+ ],
+ [
+  "Y si un día está todo mal o nos malentendemos? ;3",
+  [
+   "Gana el q mande más stickers",
+   "Hacemos como q no pasó nada",
+   "Lo hablamos tranquis?",
+   "Primero abrazo y después hablamos ;3"
+  ],
+  ""
+ ],
+ [
+  "Xq siempre decís q me elegís en mil vidas? :3",
+  [
+   "Xq suena lindo nomás",
+   "Xq en otra vida te lo pedí jsjs",
+   "Xq con una no te alcanza?",
+   "Xq me elegís en esta ;3"
+  ],
+  ""
+ ]
+];
+// Una respuesta por opción, en el mismo orden
+const RESPUESTAS = [
+ [
+  "Nono costumbre no es, es q cada día quiero seguir conociéndote m amor",
+  "Complicada o no igual quiero estar con vos, así de simple",
+  "Sisi así y todo, pensá lo q quieras pero contámelo si?",
+  "Obvio q quiero, y no porque me obliguen, te elijo yo m vida"
+ ],
+ [
+  "Nono si te respondo es porque quiero saber todo, hasta el chismecito",
+  "Me encanta tu voz m amor, hablame de lo q sea",
+  "Sisi, puede pasar de todo en el día pero quiero q me lo cuentes vos",
+  "Qué costumbre ehhh, si yo soy un loro y con vos hablo x horas"
+ ],
+ [
+  "Sí me queda otra pero yo quiero quedarme, a vos te tengo amor",
+  "Eso mismo, me interesa lo q te pasa, contame cuando te sientas cómoda si?",
+  "Enojada o no igual te quiero entender m amorcito",
+  "Sisi equipo, cuando a vos te cueste ahí estoy y vamos de a poquito"
+ ],
+ [
+  "Ni la hay ni la busco, porque vos SOS única",
+  "Awwww tus estornudos tan tiernos 🥹 obvio q suman",
+  "Nadie m amor, ni tus risas ni tus formas las tiene otra",
+  "Y yo con vos, no hace falta q hagas todo bien, para mí sos perfecta"
+ ],
+ [
+  "Capaz jsjs pero después te miré bien y ya no quise mirar a otra",
+  "Sisi, la alegría q me das y cómo me querés es algo muy tuyo",
+  "Muy buen gusto ehhh, m corazón no se equivocó con vos",
+  "Lindaaa, y no solo eso, sos una gran mujer y persona"
+ ],
+ [
+  "Nono cómo me voy a olvidar, después me contás cómo te fue si?",
+  "Sisi a ver si apareciste, y si n podés tranqui hablamos después",
+  "Y vos juntá las tuyas q después nos ponemos al día m amor",
+  "Calladito no tanto jsjs, te extraño y te lo digo, pegaditos es mejor"
+ ],
+ [
+  "Con stickers no se arregla todo jsjs, primero quiero saber cómo te sentís",
+  "Nono si te dolió quiero saberlo, y te cuento lo mío con cuidado",
+  "Sisi tranquis, yo te escucho y vos a mí, sin lastimarnos",
+  "Venga ese abrazo m amorcito, después hablamos con calma"
+ ],
+ [
+  "Suena lindo pero es en serio, y te lo quiero demostrar",
+  "Y seguro te dije q sí al toque jsjs, en esta también",
+  "No me alcanza, pero esta la quiero cuidar mucho con vos",
+  "En esta y todos los días, desde el 3/3 con el anillo m amada esposa"
+ ]
+];
+const TITULOS = [
+ [
+  "¡Porque te amo, Shari, no x costumbre! 💗",
+  "¡Porque te amo, con lo complicado y todo! 💗",
+  "¡Porque te amo, así como sos! 💗",
+  "¡Porque te amo, y te elijo yo! 💗"
+ ],
+ [
+  "¡Porque te amo, y quiero saber todo de vos! 💗",
+  "¡Porque te amo, y amo tu voz! 💗",
+  "¡Porque te amo, y amo tus charlas! 💗",
+  "¡Porque te amo, y con vos soy un loro! 💗"
+ ],
+ [
+  "¡Porque te amo, y quiero quedarme! 💗",
+  "¡Porque te amo, y me interesa lo tuyo! 💗",
+  "¡Porque te amo, hasta cuando te enojás! 💗",
+  "¡Porque te amo, y somos un equipo! 💗"
+ ],
+ [
+  "¡Porque te amo, mi única Shari! 💗",
+  "¡Porque te amo, hasta con tus estornudos! 💗",
+  "¡Porque te amo, y como vos no hay! 💗",
+  "¡Porque te amo, así como sos! 💗"
+ ],
+ [
+  "¡Porque te amo, y ya no miro a otra! 💗",
+  "¡Porque te amo, con toda tu alegría! 💗",
+  "¡Porque te amo, y m corazón no se equivocó! 💗",
+  "¡Porque te amo, mi niña linda! 💗"
+ ],
+ [
+  "¡Porque te amo, y n me olvido de vos! 💗",
+  "¡Porque te amo, aparezcas cuando aparezcas! 💗",
+  "¡Porque te amo, y quiero saber de tu día! 💗",
+  "¡Porque te amo, y te extraño, esposita! 💗"
+ ],
+ [
+  "¡Porque te amo, y me importa cómo te sentís! 💗",
+  "¡Porque te amo, y quiero escucharte! 💗",
+  "¡Porque te amo, y n quiero lastimarte! 💗",
+  "¡Porque te amo, con abrazo incluido! 💗"
+ ],
+ [
+  "¡Porque te amo, y te lo quiero demostrar! 💗",
+  "¡Porque te amo, en esta vida y en la 537! 💗",
+  "¡Porque te amo, y esta vida la quiero cuidar! 💗",
+  "¡Porque te amo, mi amada esposa! 💗"
+ ]
+];
+const CIERRES = ["Te amo si? :3 💗","M esposita linda :3 💗","Mon amour 💗🌹💗","Siempre te amaré más :3 💗","M vida :3 💗"];
+
+const $ = id => document.getElementById(id);
+let espera;
+
+function ir(id){
+  clearInterval(espera);
+  document.querySelectorAll(".lluvia").forEach(c => c.remove());
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("activa", s.id === id));
+  scrollTo(0,0);
+}
+function boton(texto, accion){
+  const b = document.createElement("button");
+  b.className = "opcion";
+  b.textContent = texto;
+  b.onclick = accion;
+  return b;
+}
+function corazon(clase, dur, retraso){
+  const c = document.createElement("span");
+  c.className = "corazon " + clase;
+  c.setAttribute("aria-hidden","true");
+  c.textContent = ["💜","💜","🌻","🌻","🐾"][Math.floor(Math.random()*4)];
+  c.style.cssText = `left:${Math.random()*92}vw;font-size:${14+Math.random()*16}px;animation-duration:${dur}s;animation-delay:${retraso}s;opacity:${clase==="flota"?.45:1}`;
+  document.body.append(c);
+  return c;
+}
+function abrir(d){
+  $("titulo").textContent = d[0];
+  const i = DUDAS.indexOf(d);
+  const orden = [0,1,2,3].sort(() => Math.random() - .5);
+  $("motivos").replaceChildren(...orden.map(j => boton(d[1][j], () => {
+    const cierre = CIERRES[Math.floor(Math.random()*CIERRES.length)];
+    revelar(TITULOS[i][j], RESPUESTAS[i][j] + " " + cierre);
+  })));
+  ir("detalle");
+}
+function lloviznar(){
+  for (let i = 0; i < 6; i++){
+    const c = corazon("lluvia", 2.5 + Math.random()*2, Math.random());
+    c.style.animationFillMode = "both";
+    setTimeout(() => c.remove(), 6000);
+  }
+}
+function revelar(titulo, frase){
+  $("amo").textContent = titulo;
+  $("frase").textContent = frase;
+  ir("final");
+  lloviznar(); lloviznar();
+  let veces = 0;
+  espera = setInterval(() => { lloviznar(); if (++veces > 2) clearInterval(espera); }, 900);
+}
+
+// Días desde el anillo de promesa (3/3/2026)
+function contarDias(){
+  const h = new Date();
+  // cuenta fechas del calendario: suma 1 cada medianoche
+  const dias = Math.round((Date.UTC(h.getFullYear(), h.getMonth(), h.getDate()) - Date.UTC(2026,2,3)) / 864e5);
+  $("dias").textContent = `Hace ${dias} días que te di el anillo de promesa 💍`;
+}
+contarDias();
+setInterval(contarDias, 30000);
+document.addEventListener("visibilitychange", contarDias);
+$("secreto").onclick = () => { $("morado").hidden = !$("morado").hidden; };
+$("preguntar").onclick = () => {
+  const texto = $("duda").value.trim();
+  if (!texto) { $("aviso").textContent = "Escribime algo primero, mi niña 💗"; $("duda").focus(); return; }
+  const enlace = document.createElement("a");
+  enlace.href = "https://wa.me/5491130282883?text=" + encodeURIComponent(texto);
+  enlace.target = "_blank";
+  enlace.rel = "noopener";
+  enlace.textContent = "Si no se abrió, tocá acá 💜";
+  $("aviso").replaceChildren(enlace);
+  enlace.click();
+};
+// Apodo distinto cada vez que entra
+const APODOS = ["mi Shari","mi vida","mi corazón","mi amor","mi esposa","mi novia","mi mujer","mi esposita","mi niña","mi cielo","Mon amour"];
+let anterior = null;
+try { anterior = localStorage.getItem("apodo"); } catch (e) {}
+const libres = APODOS.filter(a => a !== anterior);
+const apodo = libres[Math.floor(Math.random() * libres.length)];
+try { localStorage.setItem("apodo", apodo); } catch (e) {}
+$("saludo").textContent = `Para vos, ${apodo} 💗`;
+document.querySelectorAll(".ver").forEach(b => b.onclick = () => ir("cupones"));
+document.querySelector(".irmenu").onclick = () => ir("menu");
+$("preguntas").append(...DUDAS.map(d => boton(d[0], () => abrir(d))));
+$("empezar").onclick = $("volver").onclick = $("otra").onclick = () => ir("menu");
+for (let i = 0; i < 6; i++) corazon("flota", 10 + Math.random()*10, -Math.random()*20);
+</script>
+</body>
+</html>
